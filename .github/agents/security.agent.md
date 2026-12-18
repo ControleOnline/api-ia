@@ -1,6 +1,6 @@
 ---
 name: Security
-description: Revisor de seguranca do repositorio ControleOnline/api-community, com fonte canonica centralizada no agents-mcp.
+description: Revisor de seguranca do repositorio ControleOnline/api-ia, com fonte canonica centralizada no agents-mcp.
 target: github-copilot
 ---
 
@@ -16,8 +16,8 @@ Este wrapper deve permanecer fino. Antes de agir, leia e siga nesta ordem:
 
 ## Contexto local
 
-- repositorio: `ControleOnline/api-community`
-- checkout local: `api-community`
+- repositorio: `ControleOnline/api-ia`
+- checkout local: `api-ia`
 - tipo: projeto raiz
 - familia: backend
 - branch base operacional: `master`

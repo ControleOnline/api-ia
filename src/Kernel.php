@@ -3,6 +3,7 @@
 namespace App;
 
 use App\DependencyInjection\Compiler\DoctrineMigrationsComparatorPass;
+use App\DependencyInjection\Compiler\PruneMissingModuleServicesPass;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\Config\Loader\LoaderInterface;
@@ -42,6 +43,8 @@ class Kernel extends BaseKernel
     {
         parent::build($container);
         $container->addCompilerPass(new DoctrineMigrationsComparatorPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION);
+        // Runs after autowiring (optimization) and before validation/removal.
+        $container->addCompilerPass(new PruneMissingModuleServicesPass(), PassConfig::TYPE_BEFORE_REMOVING, -1000);
     }
 
     public function getProjectDir(): string

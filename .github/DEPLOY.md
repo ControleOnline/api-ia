@@ -1,4 +1,4 @@
-# Deploy (api-community)
+# Deploy (api-ia)
 
 **Um único workflow:** `.github/workflows/deploy.yml`
 
@@ -23,8 +23,8 @@ Ela não executa deploy, migrations ou PHPUnit.
 
 | env | branch | remote path | messenger domain | auth | secrets |
 |-----|--------|-------------|------------------|------|---------|
-| dev | dev | `/var/www/api-community-dev` | d.controleonline.com | password | `DEV_HOST`, `DEV_USER`, `DEV_PASS` |
-| staging | staging | `/var/www/api-community` | s.controleonline.com | SSH key + passphrase | `STAGING_HOST`, `STAGING_USER`, `STAGING_KEY`, `STAGING_PASS` |
+| dev | dev | `/var/www/api-ia-dev` | d.controleonline.com | password | `DEV_HOST`, `DEV_USER`, `DEV_PASS` |
+| staging | staging | `/var/www/api-ia` | s.controleonline.com | SSH key + passphrase | `STAGING_HOST`, `STAGING_USER`, `STAGING_KEY`, `STAGING_PASS` |
 | master | master | `~/sistemas/controleonline/api` | api.controleonline.com | key | `API_HOST`, `USER`, `CONTROLEONLINE`, `PORT` |
 
 GitHub **Environments** usados: `dev`, `staging`, `production` (protection rules opcionais).
