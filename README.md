@@ -1,41 +1,20 @@
-[![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/controleonline/api-community/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/controleonline/api-platform-community/?branch=master)
+[![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/controleonline/api-ia/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/controleonline/api-ia/?branch=master)
 
-# API - Controle Online
-API - Controle Online
+# API IA - Controle Online
 
-### Cadastro inicial (auto-cadastro)
+Backend do orquestrador de agentes de IA da Controle Online. É um fork da
+[api-community](https://github.com/ControleOnline/api-community) que instala
+só os módulos de plataforma usados pelos agentes (épico api-community#561).
 
-Os endpoints públicos de cadastro inicial aceitos pelo backend são:
+## Escopo
 
-- `POST /create-account`
-- `POST /users/create-account` (compatibilidade com front-end legado)
+- Módulos instalados: users, people, multi-tenancy, integration, websocket-server, mcp, report e common (`tasks` vem como dependência do `mcp`).
+- Fora deste fork: orders, products, financial, accounting, logistic, contract, ead, queue e os SDKs de comércio.
+- Camada de compatibilidade para os módulos ausentes: [Módulos e compatibilidade](https://github.com/ControleOnline/api-ia/wiki/Modulos-e-compatibilidade).
 
-### Submodules
-[Instalacao e dependencias](https://github.com/ControleOnline/api-community/wiki/Instalacao)
+## Instalacao
 
-## Public signup compatibility
-
-The main API exposes the legacy public signup route `^/users/create-account$` in `config/packages/security.yaml` so older web clients can reach the current initial registration flow without authentication.
-
-Keep this alias aligned with the canonical `POST /create-account` endpoint in the people module.
-
-
-### Front Ends
-
-<a href="https://github.com/ControleOnline/controle-online" target="_blank">
-  <img src="https://www.controleonline.com/wp-content/uploads/2018/08/aplicaticos_app.png" />
-</a>
-<a href="https://github.com/ControleOnline/pdv-community" target="_blank">
-  <img src="https://www.cielo.com.br/assets_cielo/cielo_store/features/mobile/cielo-lio.png" />
-</a>
-
-### Comercial Contacts
-
-<a href="https://www.controleonline.com/" target="_blank">
-  <img src="https://www.controleonline.com/wp-content/uploads/2018/09/logo_cc_sembranco.svg" />
-</a>
-
-
+[Instalacao na wiki](https://github.com/ControleOnline/api-ia/wiki/Instalacao)
 
 ### Contact for Developers
 
@@ -45,12 +24,12 @@ Keep this alias aligned with the canonical `POST /create-account` endpoint in th
 
 ### Top contributors
 
-<a href="https://github.com/ControleOnline/api-community/graphs/contributors" target="_blank">
-  <img src="https://contrib.rocks/image?repo=ControleOnline/api-community" />
+<a href="https://github.com/ControleOnline/api-ia/graphs/contributors" target="_blank">
+  <img src="https://contrib.rocks/image?repo=ControleOnline/api-ia" />
 </a>
 
 ## Links obrigatorios
 
 - [Documentacao para clientes](http://ajuda.controleonline.com/)
 - [Site institucional](http://controleonline.com/)
-- [Wiki tecnica](https://github.com/ControleOnline/api-community/wiki)
+- [Wiki tecnica](https://github.com/ControleOnline/api-ia/wiki)

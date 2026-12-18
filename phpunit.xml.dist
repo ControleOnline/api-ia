@@ -23,6 +23,31 @@
         <testsuite name="Project Test Suite">
             <directory>tests</directory>
             <directory suffix="Test.php">vendor/controleonline</directory>
+            <!-- api-ia ships without orders/products/financial/logistic. These vendored
+                 tests cover features of those absent modules (marketplace orders,
+                 wallets, product hydration) and need their entities to run. They
+                 keep running in each module's own repository CI. -->
+            <exclude>vendor/controleonline/common/tests/Serializer/CollectionSummaryNormalizerTest.php</exclude>
+            <exclude>vendor/controleonline/common/tests/Serializer/FileMetadataNormalizerTest.php</exclude>
+            <exclude>vendor/controleonline/common/tests/Service/CollectionReadBatchHydratorTest.php</exclude>
+            <exclude>vendor/controleonline/common/tests/Service/ConfigServiceTest.php</exclude>
+            <exclude>vendor/controleonline/common/tests/Service/DatabaseLoggerTest.php</exclude>
+            <exclude>vendor/controleonline/common/tests/Service/ExtraDataBatchReadTest.php</exclude>
+            <exclude>vendor/controleonline/common/tests/Service/ExtraDataServiceTest.php</exclude>
+            <exclude>vendor/controleonline/common/tests/State/HydratedReadProviderTest.php</exclude>
+            <exclude>vendor/controleonline/integration/tests/Service/DefaultFoodServiceTest.php</exclude>
+            <exclude>vendor/controleonline/integration/tests/Service/Food99ServiceTest.php</exclude>
+            <exclude>vendor/controleonline/integration/tests/Service/Marketplace/Food99CatalogOperationsServiceTest.php</exclude>
+            <exclude>vendor/controleonline/integration/tests/Service/Marketplace/Food99OrderOperationsServiceTest.php</exclude>
+            <exclude>vendor/controleonline/integration/tests/Service/Marketplace/Food99StoreOperationsServiceTest.php</exclude>
+            <exclude>vendor/controleonline/integration/tests/Service/Marketplace/IfoodOrderOperationsServiceTest.php</exclude>
+            <exclude>vendor/controleonline/integration/tests/Service/Marketplace/IfoodStoreOperationsServiceTest.php</exclude>
+            <exclude>vendor/controleonline/integration/tests/Service/MarketplaceOrderFinancialGenerationServiceTest.php</exclude>
+            <exclude>vendor/controleonline/integration/tests/Service/MercadoLivreLabelCacheServiceTest.php</exclude>
+            <exclude>vendor/controleonline/integration/tests/Service/MercadoLivreOrderRefreshTest.php</exclude>
+            <exclude>vendor/controleonline/integration/tests/Service/Shopee/ShopeeOperationsTest.php</exclude>
+            <exclude>vendor/controleonline/integration/tests/Service/UberServiceTest.php</exclude>
+            <exclude>vendor/controleonline/integration/tests/Service/iFoodServiceTest.php</exclude>
         </testsuite>
     </testsuites>
 </phpunit>

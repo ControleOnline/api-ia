@@ -22,7 +22,7 @@ services:
     # this creates a service per class whose id is the fully-qualified class name
     App\:
         resource: "../src/*"
-        exclude: "../src/{DependencyInjection,Entity,Resource,Migrations,Library,Tests,Kernel.php}"
+        exclude: "../src/{Compat,DependencyInjection,Entity,Resource,Migrations,Library,Tests,Kernel.php}"
 
     # controllers are imported separately to make sure services can be injected
     # as action arguments even if you don't extend any base controller class
@@ -31,24 +31,17 @@ services:
         tags: ["controller.service_arguments"]
 
 
+    # Stubs for absent modules (financial, orders); see src/Compat/MissingModules.
+    ControleOnline\Service\WalletService: ~
+    ControleOnline\Service\OrderService: ~
+
     # MCP module (controleonline/mcp)
     ControleOnline\Service\McpServerService:
         arguments:
             $readOnly: false
 
-    ControleOnline\Service\McpReadQueryProviderInterface:
-        alias: App\Service\McpReadQueryProvider
-
-    ControleOnline\Service\McpWriteOperationProviderInterface:
-        alias: App\Service\McpWriteOperationProvider
-
-    App\Service\McpReadQueryProvider:
-        arguments:
-            $timezone: '%timezone%'
-
-    App\Service\McpOperationalReadQueryProvider:
-        arguments:
-            $timezone: '%timezone%'
+    # api-ia ships no commerce modules (orders/products/financial), so the MCP
+    # read/write business providers stay unbound; McpBusinessTools accepts null.
 
     ControleOnline\Controller\McpController:
         tags: ['controller.service_arguments']
