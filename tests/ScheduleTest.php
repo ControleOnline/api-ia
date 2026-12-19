@@ -34,9 +34,11 @@ class ScheduleTest extends TestCase
 
         $recurringMessages = $schedule->getSchedule()->getRecurringMessages();
 
-        self::assertCount(1, $recurringMessages);
+        // The schedule always carries the healthcheck metrics collector (healthcheck-sdk)
+        // plus one message per valid configured cron job.
+        self::assertCount(2, $recurringMessages);
 
-        $message = $recurringMessages[0];
+        $message = $recurringMessages[1];
         $messages = iterator_to_array(
             $message->getProvider()->getMessages(
                 new MessageContext(

@@ -26,7 +26,9 @@ final class DeployShellControlFlowTest extends TestCase
     {
         $script = $this->deployScript();
         $start = strpos($script, 'if id www-data');
-        $end = strpos($script, 'nohup php', $start);
+        // The deploy no longer starts a messenger consumer; the permissions block ends
+        // right before the note that replaced it.
+        $end = strpos($script, '# No consumer is started here', $start);
         self::assertNotFalse($start);
         self::assertNotFalse($end);
         $checks = substr($script, $start, $end - $start);
@@ -72,7 +74,7 @@ final class DeployShellControlFlowTest extends TestCase
     {
         $script = $this->deployScript();
 
-        self::assertStringContainsString('if rm -rf var/cache/* 2>/dev/null; then', $script);
+        self::assertStringContainsString('if clear_symfony_cache; then', $script);
         self::assertStringContainsString('sudo -n rm -rf var/cache/* 2>/dev/null', $script);
         self::assertStringContainsString('Unable to clear Symfony cache', $script);
         self::assertStringContainsString('exit 1', $script);
